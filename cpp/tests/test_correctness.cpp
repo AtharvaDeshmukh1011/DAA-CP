@@ -177,6 +177,13 @@ int main() {
               "empty instance gives an empty tour");
     }
 
+    {
+        std::vector<Point> line = {{0, 0}, {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}};
+        Instance inst(line);
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        check(nearly_equal(hk.length, 10.0), "collinear cities: optimal tour is twice the span");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
