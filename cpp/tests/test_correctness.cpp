@@ -106,6 +106,19 @@ int main() {
               "tour_length of 10x10 square is 40");
     }
 
+    {
+        auto pts = generate_random_instance(12, 99);
+        Instance inst(pts);
+        bool symmetric = true;
+        for (int i = 0; i < inst.size(); ++i) {
+            if (inst.dist(i, i) != 0.0) symmetric = false;
+            for (int j = 0; j < inst.size(); ++j) {
+                if (inst.dist(i, j) != inst.dist(j, i)) symmetric = false;
+            }
+        }
+        check(symmetric, "distance matrix is symmetric with zero diagonal");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
