@@ -148,6 +148,16 @@ int main() {
               "MST lower bound <= optimal, seed=" + std::to_string(seed));
     }
 
+    for (unsigned seed = 21; seed <= 25; ++seed) {
+        auto pts = generate_random_instance(9, seed);
+        Instance inst(pts);
+        Tour opt = run_quiet([&] { return solve_held_karp(inst); });
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(nn.length + 1e-9 >= opt.length && ge.length + 1e-9 >= opt.length,
+              "approximate tours are never shorter than optimal, seed=" + std::to_string(seed));
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
