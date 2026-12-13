@@ -99,6 +99,13 @@ int main() {
               "positive tour length, n=" + std::to_string(n));
     }
 
+    {
+        std::vector<Point> square = {{0, 0}, {10, 0}, {10, 10}, {0, 10}};
+        Instance inst(square);
+        check(nearly_equal(tour_length(inst, {0, 1, 2, 3}), 40.0),
+              "tour_length of 10x10 square is 40");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
