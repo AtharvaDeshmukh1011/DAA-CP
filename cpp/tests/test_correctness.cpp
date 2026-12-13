@@ -169,6 +169,14 @@ int main() {
         check(all_valid, "nearest_neighbor gives a valid tour from every start city");
     }
 
+    {
+        Instance inst(std::vector<Point>{});
+        Tour bf = run_quiet([&] { return solve_brute_force(inst); });
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        check(bf.order.empty() && nn.order.empty() && bf.length == 0.0 && nn.length == 0.0,
+              "empty instance gives an empty tour");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
