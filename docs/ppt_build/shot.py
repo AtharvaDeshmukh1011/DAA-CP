@@ -1,5 +1,5 @@
-import sys, random, ctypes
-sys.path.insert(0, r"C:\Users\Atharva\OneDrive\DAA CP\gui")
+import os, sys, random, ctypes
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "gui"))
 try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
 from PIL import ImageGrab
