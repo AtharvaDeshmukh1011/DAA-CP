@@ -158,6 +158,17 @@ int main() {
               "approximate tours are never shorter than optimal, seed=" + std::to_string(seed));
     }
 
+    {
+        auto pts = generate_random_instance(15, 77);
+        Instance inst(pts);
+        bool all_valid = true;
+        for (int s = 0; s < inst.size(); ++s) {
+            Tour t = run_quiet([&] { return solve_nearest_neighbor(inst, s); });
+            if (!is_valid_cycle(t.order, inst.size()) || t.order.front() != s) all_valid = false;
+        }
+        check(all_valid, "nearest_neighbor gives a valid tour from every start city");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
