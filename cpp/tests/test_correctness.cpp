@@ -5,6 +5,7 @@
 #include <vector>
 #include "../include/tsp_types.hpp"
 #include "../include/instance_generator.hpp"
+#include "../include/lower_bound.hpp"
 #include "../include/exact/brute_force.hpp"
 #include "../include/exact/held_karp.hpp"
 #include "../include/approx/nearest_neighbor.hpp"
@@ -137,6 +138,14 @@ int main() {
             if (p.x < 0.0 || p.x > box || p.y < 0.0 || p.y > box) inside = false;
         }
         check(inside, "generated points stay inside the box");
+    }
+
+    for (unsigned seed = 11; seed <= 15; ++seed) {
+        auto pts = generate_random_instance(8, seed);
+        Instance inst(pts);
+        Tour opt = run_quiet([&] { return solve_held_karp(inst); });
+        check(mst_lower_bound(inst) <= opt.length + 1e-9,
+              "MST lower bound <= optimal, seed=" + std::to_string(seed));
     }
 
     std::cout << '\n';
