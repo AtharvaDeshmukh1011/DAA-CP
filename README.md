@@ -30,7 +30,11 @@ gui/
   app.py             CustomTkinter window and controls
   canvas_view.py     drawing cities, edges, arrows, distances
   solver_bridge.py   runs solver.exe and reads its output
-docs/TSP_Guide.docx  beginner's guide to the project
+docs/
+  TSP_Guide.docx           beginner's guide to the project
+  TSP_Research_Paper.docx  write-up of the algorithms and results
+  TSP_Presentation.pptx    project slides
+  ppt_build/               scripts that build the slides and GUI screenshot
 ```
 
 ## Why it's built this way
