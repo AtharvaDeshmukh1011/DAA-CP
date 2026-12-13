@@ -89,3 +89,9 @@ echo "5
 
 Prints one JSON line per algorithm step, ending with a `"type":"done"` line
 containing the final tour, length, timing, and lower bound.
+
+For the example above, the last line looks like this:
+
+```
+{"type":"done","tour":[0,4,1,2,3],"length":44.1421,"time_ms":0.06,"lower_bound":28.2843}
+```
