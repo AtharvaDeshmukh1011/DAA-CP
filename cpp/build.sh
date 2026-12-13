@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p bin
 
-CXXFLAGS="-std=c++17 -O2 -Wall -Iinclude"
+CXXFLAGS="-std=c++17 -O2 -Wall -Iinclude -static"
 
 echo "Building solver..."
 g++ $CXXFLAGS -o bin/solver.exe src/solver.cpp
