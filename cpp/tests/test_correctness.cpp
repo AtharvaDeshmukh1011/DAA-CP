@@ -129,6 +129,16 @@ int main() {
         check(same, "generator is deterministic for a fixed seed");
     }
 
+    {
+        const double box = 250.0;
+        auto pts = generate_random_instance(100, 5, box);
+        bool inside = true;
+        for (const auto& p : pts) {
+            if (p.x < 0.0 || p.x > box || p.y < 0.0 || p.y > box) inside = false;
+        }
+        check(inside, "generated points stay inside the box");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
