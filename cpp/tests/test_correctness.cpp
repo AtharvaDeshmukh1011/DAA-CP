@@ -119,6 +119,16 @@ int main() {
         check(symmetric, "distance matrix is symmetric with zero diagonal");
     }
 
+    {
+        auto a = generate_random_instance(20, 123);
+        auto b = generate_random_instance(20, 123);
+        bool same = true;
+        for (size_t i = 0; i < a.size(); ++i) {
+            if (a[i].x != b[i].x || a[i].y != b[i].y) same = false;
+        }
+        check(same, "generator is deterministic for a fixed seed");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
