@@ -26,7 +26,7 @@ void emit_error(const std::string& message) {
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        emit_error("usage: solver <brute_force|held_karp|nearest_neighbor|greedy_edge>");
+        emit_error("usage: solver <brute_force|held_karp|nearest_neighbor|greedy_edge> [quiet]");
         return 1;
     }
     std::string algo = argv[1];
