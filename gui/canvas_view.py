@@ -19,6 +19,9 @@ COLOR_DP_SUBSET = "#9b59b6"
 COLOR_FINAL_TOUR = "#2ecc71"
 COLOR_DISTANCE_LABEL = "#aab2bd"
 
+FONT_CITY_LABEL = ("Segoe UI", 9)
+FONT_DISTANCE_LABEL = ("Segoe UI", 8)
+
 class CanvasView:
     def __init__(self, canvas: tk.Canvas) -> None:
         self.canvas = canvas
@@ -39,7 +42,7 @@ class CanvasView:
             )
             self.canvas.create_text(
                 x, y - CITY_RADIUS - 10, text=str(idx), fill=COLOR_LABEL,
-                font=("Segoe UI", 9), tags="city",
+                font=FONT_CITY_LABEL, tags="city",
             )
 
     def clear(self) -> None:
@@ -80,7 +83,7 @@ class CanvasView:
         km = length / PIXELS_PER_KM
         self.canvas.create_text(
             lx, ly, text=f"{km:.1f} km", fill=COLOR_DISTANCE_LABEL,
-            font=("Segoe UI", 8), tags=tag,
+            font=FONT_DISTANCE_LABEL, tags=tag,
         )
 
     def draw_path(self, order: list[int], color: str, width: int = 2,
