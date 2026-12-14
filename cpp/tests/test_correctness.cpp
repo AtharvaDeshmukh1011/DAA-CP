@@ -205,6 +205,16 @@ int main() {
         check(nearly_equal(mst_lower_bound(two), 5.0), "MST lower bound of two cities is their distance");
     }
 
+    {
+        std::vector<Point> dup = {{5, 5}, {5, 5}, {5, 5}, {5, 5}};
+        Instance inst(dup);
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(is_valid_cycle(hk.order, 4) && is_valid_cycle(ge.order, 4) &&
+              hk.length == 0.0 && ge.length == 0.0,
+              "cities at the same spot give a zero-length tour");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
