@@ -1,5 +1,4 @@
 @echo off
-cd /d "%~dp0"
-call build.bat
+call "%~dp0build.bat"
 if errorlevel 1 exit /b 1
-bin\test_correctness.exe
+"%~dp0bin\test_correctness.exe"
