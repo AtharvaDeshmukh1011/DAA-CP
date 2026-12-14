@@ -184,6 +184,13 @@ int main() {
         check(nearly_equal(hk.length, 10.0), "collinear cities: optimal tour is twice the span");
     }
 
+    {
+        auto pts = generate_random_instance(7, 314);
+        Instance inst(pts);
+        Tour bf = run_quiet([&] { return solve_brute_force(inst); });
+        check(!bf.order.empty() && bf.order.front() == 0, "brute_force tour starts at city 0");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
