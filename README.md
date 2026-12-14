@@ -67,6 +67,8 @@ Run the correctness tests:
 cpp/bin/test_correctness.exe
 ```
 
+Or build and test in one step with `cpp/run_tests.sh` (or `cpp\run_tests.bat`).
+
 ## Run the GUI
 
 ```
