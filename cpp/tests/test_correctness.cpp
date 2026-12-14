@@ -229,6 +229,15 @@ int main() {
         check(consistent, "reported length matches the length of the returned order");
     }
 
+    {
+        std::vector<Point> square = {{0, 0}, {10, 0}, {10, 10}, {0, 10}};
+        Instance inst(square);
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(nearly_equal(nn.length, 40.0) && nearly_equal(ge.length, 40.0),
+              "approximate algorithms find the optimal tour of a square");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
