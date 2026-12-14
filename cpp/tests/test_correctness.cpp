@@ -191,6 +191,13 @@ int main() {
         check(!bf.order.empty() && bf.order.front() == 0, "brute_force tour starts at city 0");
     }
 
+    {
+        auto pts = generate_random_instance(10, 271);
+        Instance inst(pts);
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        check(!hk.order.empty() && hk.order.front() == 0, "held_karp tour starts at city 0");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
