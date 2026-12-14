@@ -40,6 +40,7 @@ class SolverBridge:
             stderr=subprocess.PIPE,
             text=True,
             bufsize=1,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
 
         lines = [str(len(points))]
