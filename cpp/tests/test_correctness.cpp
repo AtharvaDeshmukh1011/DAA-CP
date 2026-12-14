@@ -215,6 +215,20 @@ int main() {
               "cities at the same spot give a zero-length tour");
     }
 
+    {
+        auto pts = generate_random_instance(9, 2024);
+        Instance inst(pts);
+        Tour bf = run_quiet([&] { return solve_brute_force(inst); });
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        bool consistent = true;
+        for (const Tour* t : {&bf, &hk, &nn, &ge}) {
+            if (!nearly_equal(t->length, tour_length(inst, t->order))) consistent = false;
+        }
+        check(consistent, "reported length matches the length of the returned order");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
