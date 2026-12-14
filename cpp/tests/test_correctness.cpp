@@ -198,6 +198,13 @@ int main() {
         check(!hk.order.empty() && hk.order.front() == 0, "held_karp tour starts at city 0");
     }
 
+    {
+        Instance one(std::vector<Point>{{3, 4}});
+        Instance two(std::vector<Point>{{0, 0}, {3, 4}});
+        check(mst_lower_bound(one) == 0.0, "MST lower bound of one city is 0");
+        check(nearly_equal(mst_lower_bound(two), 5.0), "MST lower bound of two cities is their distance");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
