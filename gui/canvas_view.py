@@ -6,6 +6,7 @@ import tkinter as tk
 CITY_RADIUS = 6
 PIXELS_PER_KM = 20
 LINE_END_GAP = 9
+ARROW_SHAPE = (10, 12, 4)
 
 COLOR_BG = "#12161c"
 COLOR_CITY = "#e8ecf1"
@@ -100,7 +101,7 @@ class CanvasView:
             kwargs = dict(fill=color, width=width, dash=dash, tags=tag)
             if arrow:
                 kwargs["arrow"] = tk.LAST
-                kwargs["arrowshape"] = (10, 12, 4)
+                kwargs["arrowshape"] = ARROW_SHAPE
             self.canvas.create_line(x1, y1, x2, y2, **kwargs)
             if show_distance:
                 self._draw_distance_label(i, j, tag)
@@ -112,7 +113,7 @@ class CanvasView:
         kwargs = dict(fill=color, width=width, tags=tag)
         if arrow:
             kwargs["arrow"] = tk.LAST
-            kwargs["arrowshape"] = (10, 12, 4)
+            kwargs["arrowshape"] = ARROW_SHAPE
         self.canvas.create_line(x1, y1, x2, y2, **kwargs)
         if show_distance:
             self._draw_distance_label(i, j, tag)
