@@ -84,7 +84,7 @@ for large instances.
 
 ## Troubleshooting
 
-- **"Solver not found"** in the GUI: build the C++ code first (see Build).
+- **"solver.exe not found"** in the GUI: build the C++ code first (see Build).
 - **GUI won't start**: it needs Python 3.9 or newer and `customtkinter`.
 - **Brute Force / Held-Karp refuse to run**: they are capped at 10 and 20 cities.
 
