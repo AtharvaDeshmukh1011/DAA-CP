@@ -31,6 +31,11 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string algo = argv[1];
+    if (algo != "brute_force" && algo != "held_karp" &&
+        algo != "nearest_neighbor" && algo != "greedy_edge") {
+        emit_error("unknown algorithm: " + algo);
+        return 1;
+    }
 
     int n;
     if (!(std::cin >> n) || n < 0) {
