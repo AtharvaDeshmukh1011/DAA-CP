@@ -20,6 +20,7 @@ CANVAS_W, CANVAS_H = 760, 680
 MARGIN = 40
 TICK_MS = 30
 COLOR_MUTED = "#8b93a1"
+COLOR_ERROR = "#e74c3c"
 
 ALGORITHMS = [
     ("Nearest Neighbor", "nearest_neighbor", "Approximate | O(n²) time, O(n) space", None),
@@ -150,7 +151,7 @@ class TSPApp(ctk.CTk):
         self.stop_button.pack(side="left")
 
         self.status_label = ctk.CTkLabel(
-            panel, text="", font=("Segoe UI", 11), text_color="#e74c3c", wraplength=290, justify="left",
+            panel, text="", font=("Segoe UI", 11), text_color=COLOR_ERROR, wraplength=290, justify="left",
         )
         self.status_label.pack(anchor="w", padx=14, pady=(0, 6))
 
@@ -249,7 +250,7 @@ class TSPApp(ctk.CTk):
             self.status_label.configure(
                 text=f"Could not start solver.exe: {e.strerror or e}\n"
                      "Windows may be blocking it. Rebuild with cpp/build.bat.",
-                text_color="#e74c3c",
+                text_color=COLOR_ERROR,
             )
             return
 
@@ -318,7 +319,7 @@ class TSPApp(ctk.CTk):
         self.stop_button.configure(state="disabled")
 
         if kind == "error":
-            self.status_label.configure(text=data.get("message", "Unknown error."), text_color="#e74c3c")
+            self.status_label.configure(text=data.get("message", "Unknown error."), text_color=COLOR_ERROR)
             return
 
         tour = data["tour"]
