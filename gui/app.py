@@ -69,6 +69,8 @@ class TSPApp(ctk.CTk):
         self._on_algo_change(ALGORITHMS[0][0])
         self._regenerate_random(int(self.city_slider.get()))
         self.protocol("WM_DELETE_WINDOW", self._on_close)
+        self.bind("<Return>", lambda _e: self._start_run())
+        self.bind("<Escape>", lambda _e: self._stop_run())
 
     def _on_close(self) -> None:
         self.bridge.stop()
