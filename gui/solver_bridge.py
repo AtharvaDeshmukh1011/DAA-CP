@@ -37,7 +37,7 @@ class SolverBridge:
             [str(SOLVER_PATH), algorithm] + (["quiet"] if quiet else []),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
             text=True,
             bufsize=1,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
