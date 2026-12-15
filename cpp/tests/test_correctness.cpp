@@ -259,6 +259,15 @@ int main() {
               "approximate tours on 60 cities are above the MST lower bound");
     }
 
+    {
+        std::vector<Point> grid;
+        for (int r = 0; r < 4; ++r)
+            for (int c = 0; c < 4; ++c) grid.push_back({c * 10.0, r * 10.0});
+        Instance inst(grid);
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(is_valid_cycle(ge.order, 16), "greedy_edge handles many equal-length edges");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
