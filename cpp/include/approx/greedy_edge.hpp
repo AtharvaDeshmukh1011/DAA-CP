@@ -39,7 +39,7 @@ inline Tour solve_greedy_edge(const Instance& inst) {
             edges.push_back({i, j, inst.dist(i, j)});
         }
     }
-    std::sort(edges.begin(), edges.end(), [](const Edge& a, const Edge& b) {
+    std::stable_sort(edges.begin(), edges.end(), [](const Edge& a, const Edge& b) {
         return a.dist < b.dist;
     });
 
