@@ -76,13 +76,7 @@ class SolverBridge:
         return messages
 
     def poll_all(self) -> list[SolverMessage]:
-        messages = []
-        while True:
-            try:
-                messages.append(self._queue.get_nowait())
-            except queue.Empty:
-                break
-        return messages
+        return self.poll(limit=self._queue.qsize() + 1)
 
     def is_finished(self) -> bool:
         return self._finished.is_set() and self._queue.empty()
