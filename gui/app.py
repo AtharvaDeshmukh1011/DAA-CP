@@ -19,6 +19,7 @@ from solver_bridge import SolverBridge
 CANVAS_W, CANVAS_H = 760, 680
 MARGIN = 40
 TICK_MS = 30
+COLOR_MUTED = "#8b93a1"
 
 ALGORITHMS = [
     ("Nearest Neighbor", "nearest_neighbor", "Approximate | O(n²) time, O(n) space", None),
@@ -93,7 +94,7 @@ class TSPApp(ctk.CTk):
         )
         ctk.CTkLabel(
             panel, text="Click the canvas to place cities, or generate random ones.",
-            font=("Segoe UI", 11), text_color="#8b93a1", wraplength=290, justify="left",
+            font=("Segoe UI", 11), text_color=COLOR_MUTED, wraplength=290, justify="left",
         ).pack(anchor="w", padx=14, pady=(0, 10))
 
         ctk.CTkLabel(panel, text="Algorithm", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=14)
@@ -102,7 +103,7 @@ class TSPApp(ctk.CTk):
         )
         self.algo_menu.pack(padx=14, pady=(4, 4))
         self.algo_info_label = ctk.CTkLabel(
-            panel, text="", font=("Segoe UI", 10), text_color="#8b93a1", wraplength=290, justify="left",
+            panel, text="", font=("Segoe UI", 10), text_color=COLOR_MUTED, wraplength=290, justify="left",
         )
         self.algo_info_label.pack(anchor="w", padx=14, pady=(0, 10))
 
@@ -262,7 +263,7 @@ class TSPApp(ctk.CTk):
             msg = f"Running {name} on {n} cities. Too many steps to animate, so only the result is shown..."
         else:
             msg = f"Running {name} on {n} cities..."
-        self.status_label.configure(text=msg, text_color="#8b93a1")
+        self.status_label.configure(text=msg, text_color=COLOR_MUTED)
 
         self._after_id = self.after(TICK_MS, self._tick)
 
@@ -276,7 +277,7 @@ class TSPApp(ctk.CTk):
         self.running = False
         self.run_button.configure(state="normal")
         self.stop_button.configure(state="disabled")
-        self.status_label.configure(text="Stopped.", text_color="#8b93a1")
+        self.status_label.configure(text="Stopped.", text_color=COLOR_MUTED)
 
     def _tick(self) -> None:
         if self.quiet:
