@@ -359,7 +359,7 @@ class TSPApp(ctk.CTk):
             self.run_state["last_edge"] = edge
             self.run_state["last_accepted"] = step["accepted"]
 
-        live_len = step.get("best_len") or step.get("cost")
+        live_len = step.get("best_len", step.get("cost"))
         if live_len is not None:
             self.stats_label.configure(
                 text=f"Length: {live_len:.2f} (live)\nTime: --\nLower bound: --\nSteps: {self.step_count}"
