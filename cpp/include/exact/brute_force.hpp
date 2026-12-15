@@ -23,11 +23,9 @@ inline Tour solve_brute_force(const Instance& inst) {
     std::vector<int> best_path;
     double best_len = std::numeric_limits<double>::infinity();
 
+    std::vector<int> path(n, 0);
     do {
-        std::vector<int> path;
-        path.reserve(n);
-        path.push_back(0);
-        path.insert(path.end(), perm.begin(), perm.end());
+        std::copy(perm.begin(), perm.end(), path.begin() + 1);
 
         double len = tour_length(inst, path);
         bool improved = len < best_len;
