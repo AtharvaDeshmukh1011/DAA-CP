@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iostream>
 #include <streambuf>
 #include <string>
@@ -38,7 +39,7 @@ int main(int argc, char** argv) {
     }
     std::vector<Point> pts(n);
     for (auto& p : pts) {
-        if (!(std::cin >> p.x >> p.y)) {
+        if (!(std::cin >> p.x >> p.y) || !std::isfinite(p.x) || !std::isfinite(p.y)) {
             emit_error("invalid input: expected n lines of 'x y'");
             return 1;
         }
