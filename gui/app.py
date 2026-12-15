@@ -21,6 +21,7 @@ MARGIN = 40
 TICK_MS = 30
 COLOR_MUTED = "#8b93a1"
 COLOR_ERROR = "#e74c3c"
+EMPTY_STATS = "Length: --\nTime: --\nLower bound: --\nSteps: --"
 
 ALGORITHMS = [
     ("Nearest Neighbor", "nearest_neighbor", "Approximate | O(n²) time, O(n) space", None),
@@ -157,7 +158,7 @@ class TSPApp(ctk.CTk):
 
         ctk.CTkLabel(panel, text="Stats", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=14, pady=(6, 0))
         self.stats_label = ctk.CTkLabel(
-            panel, text="Length: --\nTime: --\nLower bound: --\nSteps: --",
+            panel, text=EMPTY_STATS,
             font=("Consolas", 11), justify="left",
         )
         self.stats_label.pack(anchor="w", padx=14, pady=(4, 10))
@@ -199,7 +200,7 @@ class TSPApp(ctk.CTk):
         self.canvas.delete("transient")
         self.canvas.delete("final")
         self.status_label.configure(text="")
-        self.stats_label.configure(text="Length: --\nTime: --\nLower bound: --\nSteps: --")
+        self.stats_label.configure(text=EMPTY_STATS)
 
     def _on_city_slider(self, value: float) -> None:
         self.city_count_label.configure(text=str(int(value)))
