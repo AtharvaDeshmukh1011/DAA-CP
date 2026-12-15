@@ -238,6 +238,11 @@ int main() {
               "approximate algorithms find the optimal tour of a square");
     }
 
+    {
+        check(generate_random_instance(0, 1).empty() && generate_random_instance(-3, 1).empty(),
+              "generator returns no points for n <= 0");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
