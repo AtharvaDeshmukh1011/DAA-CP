@@ -249,6 +249,16 @@ int main() {
         check(nearly_equal(hk.length, 20.0), "two cities: tour is there and back");
     }
 
+    {
+        auto pts = generate_random_instance(60, 8);
+        Instance inst(pts);
+        double lb = mst_lower_bound(inst);
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(lb > 0.0 && nn.length >= lb && ge.length >= lb,
+              "approximate tours on 60 cities are above the MST lower bound");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
