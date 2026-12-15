@@ -68,6 +68,11 @@ class TSPApp(ctk.CTk):
         self._build_layout()
         self._on_algo_change(ALGORITHMS[0][0])
         self._regenerate_random(int(self.city_slider.get()))
+        self.protocol("WM_DELETE_WINDOW", self._on_close)
+
+    def _on_close(self) -> None:
+        self.bridge.stop()
+        self.destroy()
 
     def _build_layout(self) -> None:
         canvas_frame = ctk.CTkFrame(self, corner_radius=8)
