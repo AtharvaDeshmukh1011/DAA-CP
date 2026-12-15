@@ -243,6 +243,12 @@ int main() {
               "generator returns no points for n <= 0");
     }
 
+    {
+        Instance inst(std::vector<Point>{{0, 0}, {6, 8}});
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        check(nearly_equal(hk.length, 20.0), "two cities: tour is there and back");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
