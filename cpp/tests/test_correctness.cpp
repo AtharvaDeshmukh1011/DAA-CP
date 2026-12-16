@@ -299,6 +299,13 @@ int main() {
               "tour_length is the same after rotating or reversing the order");
     }
 
+    {
+        std::vector<Point> pts = {{-10, -10}, {10, -10}, {10, 10}, {-10, 10}};
+        Instance inst(pts);
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        check(nearly_equal(hk.length, 80.0), "negative coordinates work");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
