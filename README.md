@@ -85,6 +85,20 @@ for large instances. Press Enter to run and Escape to stop.
 The Run History box shows each run's length divided by the MST lower bound
 (`/LB`). A value close to 1 means the tour is near optimal.
 
+## Step format
+
+Each algorithm prints its own kind of `"type":"step"` line:
+
+| Algorithm        | Fields                                          |
+|------------------|-------------------------------------------------|
+| Brute Force      | `path`, `best_len`, `best_path`, `improved`     |
+| Held-Karp        | `subset`, `last`, `cost`                        |
+| Nearest Neighbor | `from`, `to`, `dist`, `path_so_far`             |
+| Greedy Edge      | `edge`, `dist`, `accepted`                      |
+
+Add `quiet` after the algorithm name to skip the steps and print only the
+final line.
+
 ## Troubleshooting
 
 - **"solver.exe not found"** in the GUI: build the C++ code first (see Build).
