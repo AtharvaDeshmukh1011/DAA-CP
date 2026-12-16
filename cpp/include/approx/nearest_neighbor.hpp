@@ -9,6 +9,7 @@
 inline Tour solve_nearest_neighbor(const Instance& inst, int start = 0) {
     const int n = inst.size();
     Tour result;
+    if (start < 0 || start >= n) return result;
     if (n <= 1) {
         result.order = (n == 1) ? std::vector<int>{0} : std::vector<int>{};
         result.length = 0.0;
