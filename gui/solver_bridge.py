@@ -26,7 +26,7 @@ class SolverBridge:
 
     @staticmethod
     def solver_available() -> bool:
-        return SOLVER_PATH.exists()
+        return SOLVER_PATH.is_file()
 
     def start(self, algorithm: str, points: list[tuple[float, float]], quiet: bool = False) -> None:
         self.stop()
