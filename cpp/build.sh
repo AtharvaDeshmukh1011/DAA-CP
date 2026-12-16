@@ -5,12 +5,13 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p bin
 
+CXX="${CXX:-g++}"
 CXXFLAGS="-std=c++17 -O2 -Wall -Iinclude -static"
 
 echo "Building solver..."
-g++ $CXXFLAGS -o bin/solver.exe src/solver.cpp
+"$CXX" $CXXFLAGS -o bin/solver.exe src/solver.cpp
 
 echo "Building test_correctness..."
-g++ $CXXFLAGS -o bin/test_correctness.exe tests/test_correctness.cpp
+"$CXX" $CXXFLAGS -o bin/test_correctness.exe tests/test_correctness.cpp
 
 echo "Done: bin/solver.exe, bin/test_correctness.exe"
