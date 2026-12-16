@@ -88,7 +88,7 @@ int main(int argc, char** argv) {
 
     double lb = mst_lower_bound(inst);
 
-    std::cout << "{\"type\":\"done\",\"tour\":";
+    std::cout << "{\"type\":\"done\",\"algo\":\"" << algo << "\",\"tour\":";
     json_int_array(std::cout, result.order);
     std::cout << ",\"length\":" << result.length
                << ",\"time_ms\":" << elapsed_ms(start, end)

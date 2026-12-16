@@ -108,5 +108,5 @@ containing the final tour, length, timing, and lower bound.
 For the example above, the last line looks like this:
 
 ```
-{"type":"done","tour":[0,4,1,2,3],"length":44.14213562,"time_ms":0.06,"lower_bound":28.28427125}
+{"type":"done","algo":"nearest_neighbor","tour":[0,4,1,2,3],"length":44.14213562,"time_ms":0.06,"lower_bound":28.28427125}
 ```
