@@ -6,11 +6,11 @@ if not exist bin mkdir bin
 if "%CXX%"=="" set CXX=g++
 
 echo Building solver...
-%CXX% -std=c++17 -O2 -Wall -Iinclude -static -o bin\solver.exe src\solver.cpp
+%CXX% -std=c++17 -O2 -Wall -Wextra -Iinclude -static -o bin\solver.exe src\solver.cpp
 if errorlevel 1 exit /b 1
 
 echo Building test_correctness...
-%CXX% -std=c++17 -O2 -Wall -Iinclude -static -o bin\test_correctness.exe tests\test_correctness.cpp
+%CXX% -std=c++17 -O2 -Wall -Wextra -Iinclude -static -o bin\test_correctness.exe tests\test_correctness.cpp
 if errorlevel 1 exit /b 1
 
 echo Done: bin\solver.exe, bin\test_correctness.exe
