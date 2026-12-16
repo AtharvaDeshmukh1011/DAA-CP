@@ -207,7 +207,8 @@ class TSPApp(ctk.CTk):
         self._update_algo_info()
 
     def _on_speed_slider(self, value: float) -> None:
-        self.speed_label.configure(text=f"Speed: {int(value)} steps/tick")
+        steps = int(value)
+        self.speed_label.configure(text=f"Speed: {steps} step{'' if steps == 1 else 's'}/tick")
 
     def _on_algo_change(self, name: str) -> None:
         self._update_algo_info()
