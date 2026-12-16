@@ -287,6 +287,18 @@ int main() {
         check(nearly_equal(bf.length, hk.length), "brute_force == held_karp length, n=9");
     }
 
+    {
+        auto pts = generate_random_instance(8, 55);
+        Instance inst(pts);
+        std::vector<int> order = {0, 1, 2, 3, 4, 5, 6, 7};
+        std::vector<int> rotated = {3, 4, 5, 6, 7, 0, 1, 2};
+        std::vector<int> reversed = {7, 6, 5, 4, 3, 2, 1, 0};
+        double base = tour_length(inst, order);
+        check(nearly_equal(base, tour_length(inst, rotated)) &&
+              nearly_equal(base, tour_length(inst, reversed)),
+              "tour_length is the same after rotating or reversing the order");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
