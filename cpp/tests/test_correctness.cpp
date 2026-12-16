@@ -6,6 +6,7 @@
 #include "../include/tsp_types.hpp"
 #include "../include/instance_generator.hpp"
 #include "../include/lower_bound.hpp"
+#include "../include/step_emitter.hpp"
 #include "../include/exact/brute_force.hpp"
 #include "../include/exact/held_karp.hpp"
 #include "../include/approx/nearest_neighbor.hpp"
@@ -267,6 +268,8 @@ int main() {
         Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
         check(is_valid_cycle(ge.order, 16), "greedy_edge handles many equal-length edges");
     }
+
+    check(json_escape("a\"b\\c\nd") == "a\\\"b\\\\c\\nd", "json_escape handles quotes, backslashes and newlines");
 
     std::cout << '\n';
     if (failures == 0) {
