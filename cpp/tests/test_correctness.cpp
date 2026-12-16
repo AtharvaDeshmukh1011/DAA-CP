@@ -279,6 +279,14 @@ int main() {
         check(a.order.empty() && b.order.empty(), "nearest_neighbor rejects an out-of-range start city");
     }
 
+    {
+        auto pts = generate_random_instance(9, 9009);
+        Instance inst(pts);
+        Tour bf = run_quiet([&] { return solve_brute_force(inst); });
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        check(nearly_equal(bf.length, hk.length), "brute_force == held_karp length, n=9");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
