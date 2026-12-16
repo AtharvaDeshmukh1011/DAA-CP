@@ -67,6 +67,11 @@ Run the correctness tests:
 cpp/bin/test_correctness.exe
 ```
 
+The tests check that every algorithm returns a valid tour, that Brute Force
+and Held-Karp agree, that approximate tours are never shorter than the
+optimum or the MST lower bound, and edge cases such as empty input,
+duplicate cities and tied edges.
+
 Or build and test in one step with `cpp/run_tests.sh` (or `cpp\run_tests.bat`).
 
 ## Run the GUI
