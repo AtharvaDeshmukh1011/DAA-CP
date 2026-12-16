@@ -25,9 +25,9 @@ inline double mst_lower_bound(const Instance& inst) {
         in_mst[u] = true;
         total += best;
         for (int v = 0; v < n; ++v) {
-            if (!in_mst[v] && inst.dist(u, v) < min_edge[v]) {
-                min_edge[v] = inst.dist(u, v);
-            }
+            if (in_mst[v]) continue;
+            double d = inst.dist(u, v);
+            if (d < min_edge[v]) min_edge[v] = d;
         }
     }
     return total;
