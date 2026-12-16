@@ -1,4 +1,5 @@
 #include <cmath>
+#include <iomanip>
 #include <iostream>
 #include <streambuf>
 #include <string>
@@ -31,6 +32,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string algo = argv[1];
+    std::cout << std::setprecision(10);
     if (algo != "brute_force" && algo != "held_karp" &&
         algo != "nearest_neighbor" && algo != "greedy_edge") {
         emit_error("unknown algorithm: " + algo);
