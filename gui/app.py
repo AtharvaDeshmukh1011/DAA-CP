@@ -163,9 +163,20 @@ class TSPApp(ctk.CTk):
         )
         self.stats_label.pack(anchor="w", padx=14, pady=(4, 10))
 
-        ctk.CTkLabel(panel, text="Run History", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=14)
+        history_row = ctk.CTkFrame(panel, fg_color="transparent")
+        history_row.pack(padx=14, fill="x")
+        ctk.CTkLabel(history_row, text="Run History", font=("Segoe UI", 12, "bold")).pack(side="left")
+        ctk.CTkButton(
+            history_row, text="Clear", width=60, height=22, fg_color="#4a4a4a",
+            command=self._clear_history,
+        ).pack(side="right")
         self.history_box = ctk.CTkTextbox(panel, width=290, height=160, font=("Consolas", 10))
         self.history_box.pack(padx=14, pady=(4, 10))
+        self.history_box.configure(state="disabled")
+
+    def _clear_history(self) -> None:
+        self.history_box.configure(state="normal")
+        self.history_box.delete("1.0", "end")
         self.history_box.configure(state="disabled")
 
     def _on_canvas_click(self, event: tk.Event) -> None:
