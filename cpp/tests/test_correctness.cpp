@@ -271,6 +271,14 @@ int main() {
 
     check(json_escape("a\"b\\c\nd") == "a\\\"b\\\\c\\nd", "json_escape handles quotes, backslashes and newlines");
 
+    {
+        auto pts = generate_random_instance(5, 3);
+        Instance inst(pts);
+        Tour a = run_quiet([&] { return solve_nearest_neighbor(inst, -1); });
+        Tour b = run_quiet([&] { return solve_nearest_neighbor(inst, 5); });
+        check(a.order.empty() && b.order.empty(), "nearest_neighbor rejects an out-of-range start city");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
