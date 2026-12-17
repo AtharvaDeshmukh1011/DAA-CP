@@ -326,6 +326,11 @@ int main() {
         check(nearly_equal(nn.length, 20.0), "nearest_neighbor from one end of a line is optimal");
     }
 
+    {
+        std::vector<Point> square = {{0, 0}, {10, 0}, {10, 10}, {0, 10}};
+        check(nearly_equal(mst_lower_bound(Instance(square)), 30.0), "MST lower bound of a square is 3 sides");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
