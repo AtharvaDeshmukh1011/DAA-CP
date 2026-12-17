@@ -364,12 +364,14 @@ class TSPApp(ctk.CTk):
         lower_bound = data["lower_bound"]
 
         self.canvas_view.draw_final_tour(tour)
+        ratio_text = f"{length / lower_bound:.3f}" if lower_bound > 0 else "--"
         self.status_label.configure(text="Done.", text_color="#2ecc71")
         self.stats_label.configure(
             text=(
                 f"Length: {length:.2f}\n"
                 f"Time: {time_ms:.3f} ms\n"
                 f"Lower bound: {lower_bound:.2f}\n"
+                f"Length / LB: {ratio_text}\n"
                 f"Steps: {'not animated' if self.quiet else self.step_count}"
             )
         )
