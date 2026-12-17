@@ -86,6 +86,7 @@ class TSPApp(ctk.CTk):
         self.canvas = tk.Canvas(canvas_frame, width=CANVAS_W, height=CANVAS_H, bd=0)
         self.canvas.pack(padx=8, pady=8)
         self.canvas.bind("<Button-1>", self._on_canvas_click)
+        self.canvas.bind("<Button-3>", self._on_canvas_right_click)
         self.canvas_view = CanvasView(self.canvas)
 
         panel = ctk.CTkFrame(self, corner_radius=8)
@@ -183,6 +184,20 @@ class TSPApp(ctk.CTk):
         if self.running:
             return
         self.points.append((float(event.x), float(event.y)))
+        self.canvas_view.set_points(self.points)
+        self._clear_run_visuals()
+
+    def _on_canvas_right_click(self, event: tk.Event) -> None:
+        if self.running or not self.points:
+            return
+        idx = min(
+            range(len(self.points)),
+            key=lambda i: math.hypot(self.points[i][0] - event.x, self.points[i][1] - event.y),
+        )
+        px, py = self.points[idx]
+        if math.hypot(px - event.x, py - event.y) > 15:
+            return
+        self.points.pop(idx)
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
 
