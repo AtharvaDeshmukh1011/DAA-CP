@@ -24,6 +24,8 @@ inline Tour solve_held_karp(const Instance& inst) {
     std::vector<std::vector<int>> parent(full, std::vector<int>(n, -1));
 
     dp[1][0] = 0.0;
+    std::vector<int> subset;
+    subset.reserve(n);
 
     for (int mask = 1; mask < full; ++mask) {
         if (!(mask & 1)) continue;
@@ -40,7 +42,7 @@ inline Tour solve_held_karp(const Instance& inst) {
                     dp[next_mask][k] = cand;
                     parent[next_mask][k] = j;
 
-                    std::vector<int> subset;
+                    subset.clear();
                     for (int b = 0; b < n; ++b) {
                         if (next_mask & (1 << b)) subset.push_back(b);
                     }
