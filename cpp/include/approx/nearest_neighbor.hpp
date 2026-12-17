@@ -28,8 +28,10 @@ inline Tour solve_nearest_neighbor(const Instance& inst, int start = 0) {
         int best = -1;
         double best_dist = std::numeric_limits<double>::infinity();
         for (int j = 0; j < n; ++j) {
-            if (!visited[j] && inst.dist(current, j) < best_dist) {
-                best_dist = inst.dist(current, j);
+            if (visited[j]) continue;
+            double d = inst.dist(current, j);
+            if (d < best_dist) {
+                best_dist = d;
                 best = j;
             }
         }
