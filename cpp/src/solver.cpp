@@ -33,6 +33,10 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string algo = argv[1];
+    if (algo == "bf") algo = "brute_force";
+    else if (algo == "hk") algo = "held_karp";
+    else if (algo == "nn") algo = "nearest_neighbor";
+    else if (algo == "ge") algo = "greedy_edge";
     std::cout << std::setprecision(10);
     if (algo != "brute_force" && algo != "held_karp" &&
         algo != "nearest_neighbor" && algo != "greedy_edge") {
