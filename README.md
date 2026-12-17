@@ -1,5 +1,7 @@
 # TSP: Exact & Approximate Algorithms
 
+![tests](https://github.com/AtharvaDeshmukh1011/DAA-CP/actions/workflows/tests.yml/badge.svg)
+
 A DAA course project on the Travelling Salesperson Problem: four algorithms
 implemented in C++, driven by an interactive GUI that animates each
 algorithm's actual step-by-step execution rather than just showing a final
