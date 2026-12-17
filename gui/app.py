@@ -194,6 +194,7 @@ class TSPApp(ctk.CTk):
         self.points.append((float(event.x), float(event.y)))
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
+        self.status_label.configure(text=f"{len(self.points)} cities on the map.", text_color=COLOR_MUTED)
 
     def _on_canvas_right_click(self, event: tk.Event) -> None:
         if self.running or not self.points:
