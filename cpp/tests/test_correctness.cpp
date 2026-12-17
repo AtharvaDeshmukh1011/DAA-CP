@@ -312,6 +312,13 @@ int main() {
         check(hk.order.empty(), "held_karp returns an empty tour above 30 cities");
     }
 
+    {
+        std::vector<Point> line = {{0, 0}, {7, 0}, {2, 0}, {9, 0}, {4, 0}};
+        Instance inst(line);
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(nearly_equal(ge.length, 18.0), "greedy_edge finds the optimal tour on a line");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
