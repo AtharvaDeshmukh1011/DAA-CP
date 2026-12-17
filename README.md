@@ -87,7 +87,8 @@ Click the canvas to place cities (or use "Generate Random"), pick an
 algorithm, and hit Run. Brute Force and Held-Karp are capped at n≤10 and
 n≤20 respectively since they're exact/exponential; the GUI shows this and
 refuses to run past the cap. Check "Instant result" to skip the animation
-for large instances. Press Enter to run and Escape to stop.
+for large instances. Press Enter to run and Escape to stop. Right-click a city to remove it.
+The Copy button next to Run History puts the history on the clipboard.
 
 The Run History box shows each run's length divided by the MST lower bound
 (`/LB`). A value close to 1 means the tour is near optimal.
