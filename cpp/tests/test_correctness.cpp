@@ -331,6 +331,12 @@ int main() {
         check(nearly_equal(mst_lower_bound(Instance(square)), 30.0), "MST lower bound of a square is 3 sides");
     }
 
+    {
+        Instance tri(std::vector<Point>{{0, 0}, {3, 0}, {0, 4}});
+        Tour ge = run_quiet([&] { return solve_greedy_edge(tri); });
+        check(nearly_equal(ge.length, 12.0), "greedy_edge tour of a 3-4-5 triangle is its perimeter");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
