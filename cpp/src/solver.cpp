@@ -1,6 +1,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
 #include <streambuf>
 #include <string>
 #include <vector>
@@ -71,16 +72,19 @@ int main(int argc, char** argv) {
 
     auto start = Clock::now();
     Tour result;
-    if (algo == "brute_force") {
-        result = solve_brute_force(inst);
-    } else if (algo == "held_karp") {
-        result = solve_held_karp(inst);
-    } else if (algo == "nearest_neighbor") {
-        result = solve_nearest_neighbor(inst);
-    } else if (algo == "greedy_edge") {
-        result = solve_greedy_edge(inst);
-    } else {
-        emit_error("unknown algorithm: " + algo);
+    try {
+        if (algo == "brute_force") {
+            result = solve_brute_force(inst);
+        } else if (algo == "held_karp") {
+            result = solve_held_karp(inst);
+        } else if (algo == "nearest_neighbor") {
+            result = solve_nearest_neighbor(inst);
+        } else {
+            result = solve_greedy_edge(inst);
+        }
+    } catch (const std::exception& e) {
+        std::cout.rdbuf(real_out);
+        emit_error(std::string("solver failed: ") + e.what());
         return 1;
     }
     auto end = Clock::now();
