@@ -319,6 +319,13 @@ int main() {
         check(nearly_equal(ge.length, 18.0), "greedy_edge finds the optimal tour on a line");
     }
 
+    {
+        std::vector<Point> line = {{0, 0}, {1, 0}, {3, 0}, {6, 0}, {10, 0}};
+        Instance inst(line);
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        check(nearly_equal(nn.length, 20.0), "nearest_neighbor from one end of a line is optimal");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
