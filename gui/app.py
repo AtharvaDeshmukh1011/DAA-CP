@@ -171,9 +171,17 @@ class TSPApp(ctk.CTk):
             history_row, text="Clear", width=60, height=22, fg_color="#4a4a4a",
             command=self._clear_history,
         ).pack(side="right")
+        ctk.CTkButton(
+            history_row, text="Copy", width=60, height=22, fg_color="#4a4a4a",
+            command=self._copy_history,
+        ).pack(side="right", padx=(0, 6))
         self.history_box = ctk.CTkTextbox(panel, width=290, height=160, font=("Consolas", 10))
         self.history_box.pack(padx=14, pady=(4, 10))
         self.history_box.configure(state="disabled")
+
+    def _copy_history(self) -> None:
+        self.clipboard_clear()
+        self.clipboard_append(self.history_box.get("1.0", "end").strip())
 
     def _clear_history(self) -> None:
         self.history_box.configure(state="normal")
