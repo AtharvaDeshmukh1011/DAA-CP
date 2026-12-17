@@ -16,6 +16,8 @@ inline Tour solve_held_karp(const Instance& inst) {
         return result;
     }
 
+    if (n > 30) return result;
+
     const int full = 1 << n;
     const double INF = std::numeric_limits<double>::infinity();
     std::vector<std::vector<double>> dp(full, std::vector<double>(n, INF));
