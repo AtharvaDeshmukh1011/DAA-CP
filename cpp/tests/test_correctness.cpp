@@ -306,6 +306,12 @@ int main() {
         check(nearly_equal(hk.length, 80.0), "negative coordinates work");
     }
 
+    {
+        Instance big(generate_random_instance(31, 1));
+        Tour hk = run_quiet([&] { return solve_held_karp(big); });
+        check(hk.order.empty(), "held_karp returns an empty tour above 30 cities");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
