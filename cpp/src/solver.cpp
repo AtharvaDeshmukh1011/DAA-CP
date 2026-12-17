@@ -33,6 +33,11 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string algo = argv[1];
+    if (algo == "--help" || algo == "-h") {
+        std::cout << "usage: solver <brute_force|held_karp|nearest_neighbor|greedy_edge> [quiet]\n"
+                     "reads n, then n lines of \"x y\", from stdin\n";
+        return 0;
+    }
     if (algo == "bf") algo = "brute_force";
     else if (algo == "hk") algo = "held_karp";
     else if (algo == "nn") algo = "nearest_neighbor";
