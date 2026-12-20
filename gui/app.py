@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import random
 import tkinter as tk
+from tkinter import filedialog
 
 import customtkinter as ctk
 
@@ -129,6 +130,12 @@ class TSPApp(ctk.CTk):
             side="left"
         )
 
+        file_row = ctk.CTkFrame(panel, fg_color="transparent")
+        file_row.pack(padx=14, pady=(0, 10), fill="x")
+        ctk.CTkButton(file_row, text="Save Cities", width=140, command=self._save_points_dialog).pack(
+            side="left", padx=(0, 6)
+        )
+
         ctk.CTkLabel(panel, text="Animation", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=14, pady=(6, 0))
         self.instant_var = ctk.BooleanVar(value=False)
         ctk.CTkCheckBox(
@@ -222,6 +229,17 @@ class TSPApp(ctk.CTk):
         ]
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
+
+    def _save_points_dialog(self) -> None:
+        path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("City files", "*.txt")])
+        if path:
+            self.save_points(path)
+
+    def save_points(self, path: str) -> None:
+        lines = [str(len(self.points))] + [f"{x:.2f} {y:.2f}" for x, y in self.points]
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        self.status_label.configure(text=f"Saved {len(self.points)} cities.", text_color=COLOR_MUTED)
 
     def _clear_points(self) -> None:
         if self.running:
