@@ -366,6 +366,17 @@ int main() {
         check(nearly_equal(b.length, 3.0 * a.length), "scaling the map by 3 scales the optimal tour by 3");
     }
 
+    {
+        std::vector<Point> square = {{0, 0}, {10, 0}, {10, 10}, {0, 10}};
+        Instance inst(square);
+        bool all_optimal = true;
+        for (int s = 0; s < 4; ++s) {
+            Tour t = run_quiet([&] { return solve_nearest_neighbor(inst, s); });
+            if (!nearly_equal(t.length, 40.0)) all_optimal = false;
+        }
+        check(all_optimal, "nearest_neighbor finds the square from every corner");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
