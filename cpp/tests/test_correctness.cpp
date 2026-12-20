@@ -377,6 +377,8 @@ int main() {
         check(all_optimal, "nearest_neighbor finds the square from every corner");
     }
 
+    check(json_escape(std::string("a\tb\x01")) == "a\\tb ", "json_escape handles tabs and control characters");
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
