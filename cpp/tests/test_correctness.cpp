@@ -337,6 +337,12 @@ int main() {
         check(nearly_equal(ge.length, 12.0), "greedy_edge tour of a 3-4-5 triangle is its perimeter");
     }
 
+    {
+        Instance one(std::vector<Point>{{2, 2}});
+        Tour hk = run_quiet([&] { return solve_held_karp(one); });
+        check(hk.order == std::vector<int>{0} && hk.length == 0.0, "held_karp on one city");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
