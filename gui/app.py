@@ -135,6 +135,7 @@ class TSPApp(ctk.CTk):
         ctk.CTkButton(file_row, text="Save Cities", width=140, command=self._save_points_dialog).pack(
             side="left", padx=(0, 6)
         )
+        ctk.CTkButton(file_row, text="Load Cities", width=90, command=self._load_points_dialog).pack(side="left")
 
         ctk.CTkLabel(panel, text="Animation", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=14, pady=(6, 0))
         self.instant_var = ctk.BooleanVar(value=False)
