@@ -410,6 +410,16 @@ int main() {
               "on 12 cities: lower bound <= Held-Karp <= both approximations");
     }
 
+    {
+        std::ostringstream out;
+        std::streambuf* old = std::cout.rdbuf(out.rdbuf());
+        solve_brute_force(Instance(generate_random_instance(6, 66)));
+        std::cout.rdbuf(old);
+        int lines = 0;
+        for (char c : out.str()) if (c == '\n') ++lines;
+        check(lines == 120, "brute_force tries (n-1)! = 120 orders for 6 cities");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
