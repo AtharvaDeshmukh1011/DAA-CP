@@ -267,7 +267,11 @@ class TSPApp(ctk.CTk):
         self.points = [(nums[2 * i], nums[2 * i + 1]) for i in range(n)]
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
-        self.status_label.configure(text=f"Loaded {n} cities.", text_color=COLOR_MUTED)
+        outside = sum(1 for x, y in self.points if not (0 <= x <= CANVAS_W and 0 <= y <= CANVAS_H))
+        msg = f"Loaded {n} cities."
+        if outside:
+            msg += f" {outside} lie outside the visible map."
+        self.status_label.configure(text=msg, text_color=COLOR_MUTED)
 
     def _clear_points(self) -> None:
         if self.running:
