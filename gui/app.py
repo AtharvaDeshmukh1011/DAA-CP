@@ -241,6 +241,29 @@ class TSPApp(ctk.CTk):
             f.write("\n".join(lines) + "\n")
         self.status_label.configure(text=f"Saved {len(self.points)} cities.", text_color=COLOR_MUTED)
 
+    def _load_points_dialog(self) -> None:
+        if self.running:
+            return
+        path = filedialog.askopenfilename(filetypes=[("City files", "*.txt"), ("All files", "*.*")])
+        if path:
+            self.load_points(path)
+
+    def load_points(self, path: str) -> None:
+        try:
+            with open(path, encoding="utf-8") as f:
+                tokens = f.read().split()
+            n = int(tokens[0])
+            nums = [float(t) for t in tokens[1:1 + 2 * n]]
+            if len(nums) != 2 * n:
+                raise ValueError("not enough coordinates")
+        except (OSError, ValueError, IndexError) as e:
+            self.status_label.configure(text=f"Could not load cities: {e}", text_color=COLOR_ERROR)
+            return
+        self.points = [(nums[2 * i], nums[2 * i + 1]) for i in range(n)]
+        self.canvas_view.set_points(self.points)
+        self._clear_run_visuals()
+        self.status_label.configure(text=f"Loaded {n} cities.", text_color=COLOR_MUTED)
+
     def _clear_points(self) -> None:
         if self.running:
             return
