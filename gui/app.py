@@ -75,6 +75,8 @@ class TSPApp(ctk.CTk):
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.bind("<Return>", lambda _e: self._start_run())
         self.bind("<Escape>", lambda _e: self._stop_run())
+        self.bind("<Control-s>", lambda _e: self._save_points_dialog())
+        self.bind("<Control-o>", lambda _e: self._load_points_dialog())
 
     def _on_close(self) -> None:
         self.bridge.stop()
