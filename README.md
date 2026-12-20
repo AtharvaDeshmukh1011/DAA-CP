@@ -91,7 +91,14 @@ for large instances. Press Enter to run and Escape to stop. Right-click a city t
 The Copy button next to Run History puts the history on the clipboard.
 Save Cities writes the map to a text file in the same format the solver reads,
 and Load Cities opens one again, so you can rerun a map or pipe it straight
-into `solver.exe`.
+into `solver.exe`. A saved file looks like this:
+
+```
+3
+120.00 80.50
+400.25 310.00
+220.00 500.75
+```
 
 The Run History box shows each run's length divided by the MST lower bound
 (`/LB`). A value close to 1 means the tour is near optimal.
