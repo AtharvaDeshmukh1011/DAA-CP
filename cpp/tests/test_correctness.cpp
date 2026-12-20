@@ -400,6 +400,16 @@ int main() {
         check(inst.dist(0, 1) == 5.0, "distance between (1,1) and (4,5) is exactly 5");
     }
 
+    {
+        Instance inst(generate_random_instance(12, 1212));
+        Tour hk = run_quiet([&] { return solve_held_karp(inst); });
+        Tour nn = run_quiet([&] { return solve_nearest_neighbor(inst); });
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(hk.length <= nn.length + 1e-9 && hk.length <= ge.length + 1e-9 &&
+              mst_lower_bound(inst) <= hk.length + 1e-9,
+              "on 12 cities: lower bound <= Held-Karp <= both approximations");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
