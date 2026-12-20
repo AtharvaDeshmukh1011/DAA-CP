@@ -389,6 +389,12 @@ int main() {
         check(lines == 5, "nearest_neighbor prints one step per city after the first");
     }
 
+    {
+        Instance tri(std::vector<Point>{{0, 0}, {3, 0}, {0, 4}});
+        Tour bf = run_quiet([&] { return solve_brute_force(tri); });
+        check(nearly_equal(bf.length, 12.0), "brute_force tour of a 3-4-5 triangle is its perimeter");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
