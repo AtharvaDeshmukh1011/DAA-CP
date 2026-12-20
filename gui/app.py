@@ -293,8 +293,9 @@ class TSPApp(ctk.CTk):
 
         self._clear_run_visuals()
         self.step_count = 0
-        self.run_state = {"algo": algo_key}
+        self.run_state = {"algo": algo_key, "name": name}
         self.running = True
+        self.algo_menu.configure(state="disabled")
         self.run_button.configure(state="disabled")
         self.stop_button.configure(state="normal")
         if self.quiet and not self.instant_var.get():
@@ -313,6 +314,7 @@ class TSPApp(ctk.CTk):
             self.after_cancel(self._after_id)
             self._after_id = None
         self.running = False
+        self.algo_menu.configure(state="normal")
         self.run_button.configure(state="normal")
         self.stop_button.configure(state="disabled")
         self.status_label.configure(text="Stopped.", text_color=COLOR_MUTED)
@@ -352,6 +354,7 @@ class TSPApp(ctk.CTk):
 
     def _finish_run(self, kind: str, data: dict) -> None:
         self.running = False
+        self.algo_menu.configure(state="normal")
         self.run_button.configure(state="normal")
         self.stop_button.configure(state="disabled")
 
@@ -377,7 +380,7 @@ class TSPApp(ctk.CTk):
             )
         )
 
-        name = self.algo_menu.get()
+        name = self.run_state.get("name", self.algo_menu.get())
         n = len(self.points)
         ratio = f"{length / lower_bound:.3f}" if lower_bound > 0 else "--"
         entry = f"{name:<18} n={n:<4} len={length:8.2f}  t={time_ms:7.3f}ms  /LB={ratio}\n"
