@@ -349,6 +349,14 @@ int main() {
         check(is_valid_cycle(ge.order, 2) && nearly_equal(ge.length, 10.0), "greedy_edge on two cities");
     }
 
+    {
+        auto pts = generate_random_instance(10, 404);
+        auto moved = pts;
+        for (auto& p : moved) { p.x += 500.0; p.y -= 250.0; }
+        check(nearly_equal(mst_lower_bound(Instance(pts)), mst_lower_bound(Instance(moved))),
+              "MST lower bound does not change when cities are shifted");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
