@@ -110,6 +110,17 @@ Each algorithm prints its own kind of `"type":"step"` line:
 Add `quiet` after the algorithm name to skip the steps and print only the
 final line.
 
+## Keyboard shortcuts
+
+| Key         | Action                     |
+|-------------|----------------------------|
+| Enter       | Run                        |
+| Escape      | Stop                       |
+| Ctrl+R      | Generate a new random map  |
+| Ctrl+S      | Save cities                |
+| Ctrl+O      | Load cities                |
+| Right-click | Remove the nearest city    |
+
 ## Troubleshooting
 
 - **"solver.exe not found"** in the GUI: build the C++ code first (see Build).
