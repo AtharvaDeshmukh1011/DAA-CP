@@ -8,6 +8,7 @@ mkdir -p bin
 CXX="${CXX:-g++}"
 CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -Iinclude -static ${EXTRA_CXXFLAGS:-}"
 
+"$CXX" --version | head -n 1
 echo "Building solver..."
 "$CXX" $CXXFLAGS -o bin/solver.exe src/solver.cpp
 
