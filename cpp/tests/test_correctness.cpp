@@ -379,6 +379,16 @@ int main() {
 
     check(json_escape(std::string("a\tb\x01")) == "a\\tb ", "json_escape handles tabs and control characters");
 
+    {
+        std::ostringstream out;
+        std::streambuf* old = std::cout.rdbuf(out.rdbuf());
+        solve_nearest_neighbor(Instance(generate_random_instance(6, 61)));
+        std::cout.rdbuf(old);
+        int lines = 0;
+        for (char c : out.str()) if (c == '\n') ++lines;
+        check(lines == 5, "nearest_neighbor prints one step per city after the first");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
