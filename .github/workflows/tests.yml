@@ -30,3 +30,12 @@ jobs:
           python-version: "3.12"
       - name: Compile GUI sources
         run: python -m py_compile gui/*.py
+
+  cpp-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: cpp\build.bat
+      - name: Run correctness tests
+        run: cpp\bin\test_correctness.exe
