@@ -20,3 +20,13 @@ jobs:
         run: cpp/bin/test_correctness.exe
       - name: Solver smoke test
         run: printf '3\n0 0\n3 0\n0 4\n' | cpp/bin/solver.exe nn quiet | grep -q '"length":12'
+
+  gui-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile GUI sources
+        run: python -m py_compile gui/*.py
