@@ -77,6 +77,7 @@ class TSPApp(ctk.CTk):
         self.bind("<Escape>", lambda _e: self._stop_run())
         self.bind("<Control-s>", lambda _e: self._save_points_dialog())
         self.bind("<Control-o>", lambda _e: self._load_points_dialog())
+        self.bind("<Control-r>", lambda _e: self._regenerate_random(int(self.city_slider.get())))
 
     def _on_close(self) -> None:
         self.bridge.stop()
