@@ -430,6 +430,15 @@ int main() {
         check(lines >= 8 && lines <= 28, "greedy_edge looks at between n and n(n-1)/2 edges");
     }
 
+    {
+        std::ostringstream out;
+        std::streambuf* old = std::cout.rdbuf(out.rdbuf());
+        solve_brute_force(Instance(generate_random_instance(5, 55)));
+        std::cout.rdbuf(old);
+        bool last_flag_ok = out.str().find("\"improved\":true") != std::string::npos;
+        check(last_flag_ok, "brute_force reports at least one improvement");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
