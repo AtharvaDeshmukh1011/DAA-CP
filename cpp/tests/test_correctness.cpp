@@ -420,6 +420,16 @@ int main() {
         check(lines == 120, "brute_force tries (n-1)! = 120 orders for 6 cities");
     }
 
+    {
+        std::ostringstream out;
+        std::streambuf* old = std::cout.rdbuf(out.rdbuf());
+        solve_greedy_edge(Instance(generate_random_instance(8, 88)));
+        std::cout.rdbuf(old);
+        int lines = 0;
+        for (char c : out.str()) if (c == '\n') ++lines;
+        check(lines >= 8 && lines <= 28, "greedy_edge looks at between n and n(n-1)/2 edges");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
