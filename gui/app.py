@@ -220,6 +220,7 @@ class TSPApp(ctk.CTk):
         self.points.pop(idx)
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
+        self.status_label.configure(text=f"{len(self.points)} cities on the map.", text_color=COLOR_MUTED)
 
     def _regenerate_random(self, n: int) -> None:
         if self.running:
