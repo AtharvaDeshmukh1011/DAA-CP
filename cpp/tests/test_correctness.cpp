@@ -343,6 +343,12 @@ int main() {
         check(hk.order == std::vector<int>{0} && hk.length == 0.0, "held_karp on one city");
     }
 
+    {
+        Instance two(std::vector<Point>{{0, 0}, {0, 5}});
+        Tour ge = run_quiet([&] { return solve_greedy_edge(two); });
+        check(is_valid_cycle(ge.order, 2) && nearly_equal(ge.length, 10.0), "greedy_edge on two cities");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
