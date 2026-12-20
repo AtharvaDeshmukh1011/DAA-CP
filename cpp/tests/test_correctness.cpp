@@ -357,6 +357,15 @@ int main() {
               "MST lower bound does not change when cities are shifted");
     }
 
+    {
+        auto pts = generate_random_instance(8, 808);
+        auto scaled = pts;
+        for (auto& p : scaled) { p.x *= 3.0; p.y *= 3.0; }
+        Tour a = run_quiet([&] { return solve_held_karp(Instance(pts)); });
+        Tour b = run_quiet([&] { return solve_held_karp(Instance(scaled)); });
+        check(nearly_equal(b.length, 3.0 * a.length), "scaling the map by 3 scales the optimal tour by 3");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
