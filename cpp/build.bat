@@ -5,6 +5,7 @@ cd /d "%~dp0"
 if not exist bin mkdir bin
 if "%CXX%"=="" set CXX=g++
 
+echo Using compiler: %CXX%
 echo Building solver...
 %CXX% -std=c++17 -O2 -Wall -Wextra -Iinclude -static -o bin\solver.exe src\solver.cpp
 if errorlevel 1 exit /b 1
