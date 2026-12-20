@@ -54,6 +54,10 @@ int main(int argc, char** argv) {
         emit_error("invalid input: expected city count on first line");
         return 1;
     }
+    if (n > 20000) {
+        emit_error("too many cities: the distance table would not fit in memory (max 20000)");
+        return 1;
+    }
     std::vector<Point> pts(n);
     for (auto& p : pts) {
         if (!(std::cin >> p.x >> p.y) || !std::isfinite(p.x) || !std::isfinite(p.y)) {
