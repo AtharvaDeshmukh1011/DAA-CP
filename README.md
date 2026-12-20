@@ -74,6 +74,9 @@ and Held-Karp agree, that approximate tours are never shorter than the
 optimum or the MST lower bound, and edge cases such as empty input,
 duplicate cities and tied edges.
 
+GitHub Actions runs the same build and tests on Linux and Windows for every
+push, and checks that the GUI Python files compile.
+
 Or build and test in one step with `cpp/run_tests.sh` (or `cpp\run_tests.bat`).
 
 ## Run the GUI
