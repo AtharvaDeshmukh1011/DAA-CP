@@ -395,6 +395,11 @@ int main() {
         check(nearly_equal(bf.length, 12.0), "brute_force tour of a 3-4-5 triangle is its perimeter");
     }
 
+    {
+        Instance inst(std::vector<Point>{{1, 1}, {4, 5}});
+        check(inst.dist(0, 1) == 5.0, "distance between (1,1) and (4,5) is exactly 5");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
