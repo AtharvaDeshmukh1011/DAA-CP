@@ -133,7 +133,7 @@ Prints one JSON line per algorithm step, ending with a `"type":"done"` line
 containing the final tour, length, timing, and lower bound. If something
 goes wrong (bad input, unknown algorithm, too many cities for an exact
 algorithm) it prints one `{"type":"error","message":"..."}` line instead and
-exits with code 1.
+exits with code 1. A successful run exits with code 0.
 
 For the example above, the last line looks like this:
 
