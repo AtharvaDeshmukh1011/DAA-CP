@@ -52,6 +52,12 @@ Approximate algorithms are also scored against an MST-based lower bound
 ≥ the MST weight, so this gives a rigorous quality bound even for instances
 too large for an exact algorithm to solve.
 
+## Requirements
+
+- A C++17 compiler such as `g++` (MSYS2 / MinGW on Windows)
+- Python 3.9 or newer for the GUI
+- `customtkinter` (installed from `gui/requirements.txt`)
+
 ## Build
 
 Requires a C++17 compiler (tested with `g++`). No `cmake`/`vcpkg` needed.
