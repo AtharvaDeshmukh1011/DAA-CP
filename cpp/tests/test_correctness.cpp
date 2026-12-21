@@ -477,6 +477,13 @@ int main() {
         check(a.order == b.order && a.length == b.length, "held_karp gives the same tour on repeat runs");
     }
 
+    {
+        Instance inst(generate_random_instance(30, 3030));
+        Tour a = run_quiet([&] { return solve_greedy_edge(inst); });
+        Tour b = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(a.order == b.order, "greedy_edge gives the same tour on repeat runs");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
