@@ -270,7 +270,8 @@ class TSPApp(ctk.CTk):
         outside = sum(1 for x, y in self.points if not (0 <= x <= CANVAS_W and 0 <= y <= CANVAS_H))
         msg = f"Loaded {n} cities."
         if outside:
-            msg += f" {outside} lie outside the visible map."
+            verb = "lies" if outside == 1 else "lie"
+            msg += f" {outside} {verb} outside the visible map."
         self.status_label.configure(text=msg, text_color=COLOR_MUTED)
 
     def _clear_points(self) -> None:
