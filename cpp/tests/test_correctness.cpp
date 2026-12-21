@@ -459,6 +459,12 @@ int main() {
         check(differ, "different seeds give different maps");
     }
 
+    {
+        Instance inst(generate_random_instance(20, 2020));
+        Tour ge = run_quiet([&] { return solve_greedy_edge(inst); });
+        check(!ge.order.empty() && ge.order.front() == 0, "greedy_edge tour starts at city 0");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
