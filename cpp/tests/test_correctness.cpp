@@ -439,6 +439,12 @@ int main() {
         check(last_flag_ok, "brute_force reports at least one improvement");
     }
 
+    {
+        Instance rect(std::vector<Point>{{0, 0}, {2, 0}, {2, 1}, {0, 1}});
+        Tour hk = run_quiet([&] { return solve_held_karp(rect); });
+        check(nearly_equal(hk.length, 6.0), "held_karp tour of a 2x1 rectangle is 6");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
