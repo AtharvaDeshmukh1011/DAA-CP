@@ -234,6 +234,7 @@ class TSPApp(ctk.CTk):
         ]
         self.canvas_view.set_points(self.points)
         self._clear_run_visuals()
+        self.status_label.configure(text=f"Generated {n} random cities.", text_color=COLOR_MUTED)
 
     def _save_points_dialog(self) -> None:
         path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("City files", "*.txt")])
