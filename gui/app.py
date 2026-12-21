@@ -244,8 +244,12 @@ class TSPApp(ctk.CTk):
 
     def save_points(self, path: str) -> None:
         lines = [str(len(self.points))] + [f"{x:.2f} {y:.2f}" for x, y in self.points]
-        with open(path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        except OSError as e:
+            self.status_label.configure(text=f"Could not save cities: {e}", text_color=COLOR_ERROR)
+            return
         self.status_label.configure(text=f"Saved {len(self.points)} cities.", text_color=COLOR_MUTED)
 
     def _load_points_dialog(self) -> None:
