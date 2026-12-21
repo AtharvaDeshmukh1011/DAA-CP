@@ -445,6 +445,12 @@ int main() {
         check(nearly_equal(hk.length, 6.0), "held_karp tour of a 2x1 rectangle is 6");
     }
 
+    {
+        Instance inst(generate_random_instance(4, 4));
+        check(tour_length(inst, {}) == 0.0 && tour_length(inst, {2}) == 0.0,
+              "tour_length of an empty or one-city order is 0");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
