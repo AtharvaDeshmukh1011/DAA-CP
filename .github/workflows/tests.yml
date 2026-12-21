@@ -45,3 +45,6 @@ jobs:
         run: cpp\build.bat
       - name: Run correctness tests
         run: cpp\bin\test_correctness.exe
+      - name: Solver smoke test
+        shell: bash
+        run: printf '3\n0 0\n3 0\n0 4\n' | cpp/bin/solver.exe nn quiet | grep -q '"length":12'
