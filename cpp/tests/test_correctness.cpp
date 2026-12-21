@@ -451,6 +451,14 @@ int main() {
               "tour_length of an empty or one-city order is 0");
     }
 
+    {
+        auto a = generate_random_instance(10, 1);
+        auto b = generate_random_instance(10, 2);
+        bool differ = false;
+        for (size_t i = 0; i < a.size(); ++i) if (a[i].x != b[i].x) differ = true;
+        check(differ, "different seeds give different maps");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
