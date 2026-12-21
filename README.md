@@ -129,6 +129,7 @@ final line.
 | Ctrl+R      | Generate a new random map  |
 | Ctrl+S      | Save cities                |
 | Ctrl+O      | Load cities                |
+| Delete      | Clear all cities           |
 | Right-click | Remove the nearest city    |
 
 ## Troubleshooting
