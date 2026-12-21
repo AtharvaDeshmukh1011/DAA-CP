@@ -465,6 +465,11 @@ int main() {
         check(!ge.order.empty() && ge.order.front() == 0, "greedy_edge tour starts at city 0");
     }
 
+    {
+        std::vector<Point> line = {{0, 0}, {2, 0}, {5, 0}, {9, 0}};
+        check(nearly_equal(mst_lower_bound(Instance(line)), 9.0), "MST lower bound of a line is its span");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
