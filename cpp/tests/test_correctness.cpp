@@ -470,6 +470,13 @@ int main() {
         check(nearly_equal(mst_lower_bound(Instance(line)), 9.0), "MST lower bound of a line is its span");
     }
 
+    {
+        Instance inst(generate_random_instance(10, 1010));
+        Tour a = run_quiet([&] { return solve_held_karp(inst); });
+        Tour b = run_quiet([&] { return solve_held_karp(inst); });
+        check(a.order == b.order && a.length == b.length, "held_karp gives the same tour on repeat runs");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
