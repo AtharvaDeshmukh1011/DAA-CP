@@ -264,6 +264,8 @@ class TSPApp(ctk.CTk):
             with open(path, encoding="utf-8") as f:
                 tokens = f.read().split()
             n = int(tokens[0])
+            if n < 0:
+                raise ValueError("city count must not be negative")
             nums = [float(t) for t in tokens[1:1 + 2 * n]]
             if len(nums) != 2 * n:
                 raise ValueError("not enough coordinates")
