@@ -156,7 +156,7 @@ echo "5
 5 5" | cpp/bin/solver.exe nearest_neighbor
 ```
 
-Short names work too: `bf`, `hk`, `nn`, `ge`. Run `solver.exe --help` for usage.
+Short names work too: `bf`, `hk`, `nn`, `ge`. Run `solver.exe --help` for usage or `solver.exe --version` for the version.
 
 Prints one JSON line per algorithm step, ending with a `"type":"done"` line
 containing the final tour, length, timing, and lower bound. If something
