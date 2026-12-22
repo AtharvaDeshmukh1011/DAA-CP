@@ -505,6 +505,11 @@ int main() {
         check(nearly_equal(tour_length(inst, {0, 1}), 14.0), "a two-city tour goes there and back");
     }
 
+    {
+        Instance inst(generate_random_instance(13, 13));
+        check(inst.size() == 13, "Instance size matches the number of points");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
