@@ -496,6 +496,8 @@ int main() {
         check(nearly_equal(hk.length, 18.0), "held_karp on three cities in a line");
     }
 
+    check(json_escape("") == "", "json_escape of an empty string is empty");
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
