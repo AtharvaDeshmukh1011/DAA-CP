@@ -512,6 +512,15 @@ int main() {
 
     check(generate_random_instance(37, 9).size() == 37, "generator returns exactly n points");
 
+    {
+        auto pts = generate_random_instance(5, 50);
+        Instance inst(pts);
+        bool match = true;
+        for (int i = 0; i < 5; ++i)
+            if (inst.point(i).x != pts[i].x || inst.point(i).y != pts[i].y) match = false;
+        check(match, "Instance keeps the points it was given");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
