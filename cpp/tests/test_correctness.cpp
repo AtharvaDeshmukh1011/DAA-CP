@@ -500,6 +500,11 @@ int main() {
 
     check(json_escape("held_karp 20") == "held_karp 20", "json_escape leaves plain text unchanged");
 
+    {
+        Instance inst(std::vector<Point>{{0, 0}, {0, 7}});
+        check(nearly_equal(tour_length(inst, {0, 1}), 14.0), "a two-city tour goes there and back");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
