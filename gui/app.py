@@ -243,6 +243,9 @@ class TSPApp(ctk.CTk):
             self.save_points(path)
 
     def save_points(self, path: str) -> None:
+        if not self.points:
+            self.status_label.configure(text="No cities to save.", text_color=COLOR_ERROR)
+            return
         lines = [str(len(self.points))] + [f"{x:.2f} {y:.2f}" for x, y in self.points]
         try:
             with open(path, "w", encoding="utf-8") as f:
