@@ -109,6 +109,8 @@ into `solver.exe`. A saved file looks like this:
 220.00 500.75
 ```
 
+City 0 is labelled "start": every tour begins and ends there.
+
 The Run History box shows each run's length divided by the MST lower bound
 (`/LB`). A value close to 1 means the tour is near optimal.
 
