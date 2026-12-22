@@ -498,6 +498,8 @@ int main() {
 
     check(json_escape("") == "", "json_escape of an empty string is empty");
 
+    check(json_escape("held_karp 20") == "held_karp 20", "json_escape leaves plain text unchanged");
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
