@@ -266,6 +266,8 @@ class TSPApp(ctk.CTk):
         try:
             with open(path, encoding="utf-8") as f:
                 tokens = f.read().split()
+            if not tokens:
+                raise ValueError("the file is empty")
             n = int(tokens[0])
             if n < 0:
                 raise ValueError("city count must not be negative")
