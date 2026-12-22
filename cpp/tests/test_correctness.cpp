@@ -490,6 +490,12 @@ int main() {
         check(nearly_equal(bf.length, 40.0), "brute_force tour of a 10x10 square is 40");
     }
 
+    {
+        Instance line(std::vector<Point>{{0, 0}, {4, 0}, {9, 0}});
+        Tour hk = run_quiet([&] { return solve_held_karp(line); });
+        check(nearly_equal(hk.length, 18.0), "held_karp on three cities in a line");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
