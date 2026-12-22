@@ -135,6 +135,7 @@ final line.
 | Ctrl+R      | Generate a new random map  |
 | Ctrl+S      | Save cities                |
 | Ctrl+O      | Load cities                |
+| Ctrl+I      | Toggle instant result      |
 | Delete      | Clear all cities           |
 | Right-click | Remove the nearest city    |
 
