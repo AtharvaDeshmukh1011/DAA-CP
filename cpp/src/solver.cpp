@@ -33,6 +33,10 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string algo = argv[1];
+    if (algo == "--version") {
+        std::cout << "tsp solver 1.0\n";
+        return 0;
+    }
     if (algo == "--help" || algo == "-h") {
         std::cout << "usage: solver <brute_force|held_karp|nearest_neighbor|greedy_edge> [quiet]\n"
                      "reads n, then n lines of \"x y\", from stdin\n";
