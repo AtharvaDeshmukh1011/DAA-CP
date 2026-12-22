@@ -42,7 +42,7 @@ class CanvasView:
                 fill=color, outline="", tags="city",
             )
             self.canvas.create_text(
-                x, y - CITY_RADIUS - 10, text=str(idx), fill=COLOR_LABEL,
+                x, y - CITY_RADIUS - 10, text="0 (start)" if idx == 0 else str(idx), fill=COLOR_LABEL,
                 font=FONT_CITY_LABEL, tags="city",
             )
 
