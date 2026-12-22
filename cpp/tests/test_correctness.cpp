@@ -510,6 +510,8 @@ int main() {
         check(inst.size() == 13, "Instance size matches the number of points");
     }
 
+    check(generate_random_instance(37, 9).size() == 37, "generator returns exactly n points");
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
