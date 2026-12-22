@@ -484,6 +484,12 @@ int main() {
         check(a.order == b.order, "greedy_edge gives the same tour on repeat runs");
     }
 
+    {
+        Instance sq(std::vector<Point>{{0, 0}, {10, 0}, {10, 10}, {0, 10}});
+        Tour bf = run_quiet([&] { return solve_brute_force(sq); });
+        check(nearly_equal(bf.length, 40.0), "brute_force tour of a 10x10 square is 40");
+    }
+
     std::cout << '\n';
     if (failures == 0) {
         std::cout << "All tests passed.\n";
