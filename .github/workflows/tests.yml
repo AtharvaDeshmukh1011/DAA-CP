@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   cpp:
+    name: C++ (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,6 +29,7 @@ jobs:
         run: printf '3\n0 0\n3 0\n0 4\n' | cpp/bin/solver.exe nn quiet | grep -q '"length":12'
 
   gui-syntax:
+    name: GUI syntax
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -39,6 +41,7 @@ jobs:
         run: python -m py_compile gui/*.py
 
   cpp-windows:
+    name: C++ (Windows)
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
