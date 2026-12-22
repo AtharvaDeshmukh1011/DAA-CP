@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import random
+import time
 import tkinter as tk
 from tkinter import filedialog
 
@@ -448,7 +449,7 @@ class TSPApp(ctk.CTk):
         name = self.run_state.get("name", self.algo_menu.get())
         n = len(self.points)
         ratio = f"{length / lower_bound:.3f}" if lower_bound > 0 else "--"
-        entry = f"{name:<18} n={n:<4} len={length:8.2f}  t={time_ms:7.3f}ms  /LB={ratio}\n"
+        entry = f"{time.strftime('%H:%M:%S')} {name:<18} n={n:<4} len={length:8.2f}  t={time_ms:7.3f}ms  /LB={ratio}\n"
         self.history_box.configure(state="normal")
         self.history_box.insert("end", entry)
         self.history_box.see("end")
